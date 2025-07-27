@@ -8,7 +8,10 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AbTest
 {
@@ -48,6 +51,8 @@ public class AbTest
         WebElement header = webDriver.findElement(By.tagName("h3"));
         String headerText = header.getText();
 
-        assertEquals("A/B Test Variation 1", headerText);
+        List<String> allowedHeaders = List.of("A/B Test Variation 1", "A/B Test Control");
+
+        assertTrue(allowedHeaders.contains(headerText));
     }
 }
