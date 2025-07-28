@@ -8,6 +8,7 @@ import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 
 import java.util.List;
 
@@ -15,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class AddRemoveElementsTest
 {
+    private static FirefoxOptions firefoxOptions;
     private WebDriver webDriver;
     private final String url = "https://the-internet.herokuapp.com/add_remove_elements/";
 
@@ -22,12 +24,15 @@ public class AddRemoveElementsTest
     public static void setupClass()
     {
         WebDriverManager.firefoxdriver().setup();
+
+        firefoxOptions = new FirefoxOptions();
+        firefoxOptions.addArguments("--headless");
     }
 
     @BeforeEach
     public void setup()
     {
-        webDriver = new FirefoxDriver();
+        webDriver = new FirefoxDriver(firefoxOptions);
         webDriver.get(url);
     }
 
