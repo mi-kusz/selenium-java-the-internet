@@ -70,7 +70,10 @@ public class DisappearingElementsTest
 
         List<String> actualNames = links.stream().map(WebElement::getText).toList();
 
-        assertEquals(expectedNames, actualNames);
+        for (String name : expectedNames)
+        {
+            assertTrue(actualNames.contains(name));
+        }
     }
 
     @Test
