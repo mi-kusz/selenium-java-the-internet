@@ -23,6 +23,7 @@ public class InfiniteScrollTest
     private WebDriverWait wait;
     private JavascriptExecutor javascriptExecutor;
     private final String url = "https://the-internet.herokuapp.com/infinite_scroll";
+
     @BeforeAll
     public static void setupClass()
     {

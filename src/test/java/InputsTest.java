@@ -17,6 +17,7 @@ public class InputsTest
     private static FirefoxOptions firefoxOptions;
     private WebDriver webDriver;
     private final String url = "https://the-internet.herokuapp.com/inputs";
+
     @BeforeAll
     public static void setupClass()
     {

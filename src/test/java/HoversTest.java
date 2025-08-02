@@ -19,6 +19,7 @@ public class HoversTest
     private static FirefoxOptions firefoxOptions;
     private WebDriver webDriver;
     private final String url = "https://the-internet.herokuapp.com/hovers";
+
     @BeforeAll
     public static void setupClass()
     {
